@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-palette="navy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroStudy | 3D AI Study Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --bg-mesh: radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.09), transparent 36%),
+                 radial-gradient(circle at 88% 85%, rgba(99, 102, 241, 0.09), transparent 36%);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-alt: #f1f5f9;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-2: #6366f1;
+      --accent-grad: linear-gradient(135deg, #2563eb 0%, #6366f1 100%);
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: rgba(148, 163, 184, 0.24);
+      --success: #10b981;
+      --danger: #ef4444;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-3d: 0 12px 32px -8px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 18px 40px -10px rgba(37, 99, 235, 0.2), 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    /* Baby Pink Palette (Light) */
+    [data-palette="pink"] {
+      --bg: #fff5f8;
+      --bg-mesh: radial-gradient(circle at 12% 10%, rgba(244, 114, 182, 0.14), transparent 38%),
+                 radial-gradient(circle at 88% 85%, rgba(236, 72, 153, 0.11), transparent 38%);
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-solid: #ffffff;
+      --surface-alt: #fdf2f8;
+      --primary: #4a1d35;
+      --accent: #ec4899;
+      --accent-2: #f472b6;
+      --accent-grad: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+      --accent-soft: rgba(236, 72, 153, 0.1);
+      --text: #3d2432;
+      --muted: #8a6578;
+      --border: rgba(244, 114, 182, 0.28);
+      --shadow-3d: 0 12px 32px -8px rgba(236, 72, 153, 0.12), 0 2px 6px rgba(236, 72, 153, 0.05);
+      --shadow-hover: 0 18px 40px -10px rgba(236, 72, 153, 0.24), 0 4px 12px rgba(236, 72, 153, 0.08);
+    }
+
+    /* Dark Mode (Navy) */
+    [data-theme="dark"] {
+      --bg: #070b14;
+      --bg-mesh: radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.15), transparent 38%),
+                 radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.15), transparent 38%);
+      --surface: rgba(15, 23, 42, 0.82);
+      --surface-solid: #0f172a;
+      --surface-alt: #162033;
+      --primary: #f8fafc;
+      --accent: #3b82f6;
+      --accent-2: #818cf8;
+      --accent-grad: linear-gradient(135deg, #3b82f6 0%, #818cf8 100%);
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-3d: 0 14px 36px -8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --shadow-hover: 0 20px 44px -10px rgba(59, 130, 246, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+
+    /* Dark Mode (Baby Pink) */
+    [data-theme="dark"][data-palette="pink"] {
+      --bg: #140910;
+      --bg-mesh: radial-gradient(circle at 15% 15%, rgba(236, 72, 153, 0.16), transparent 38%),
+                 radial-gradient(circle at 85% 80%, rgba(244, 114, 182, 0.14), transparent 38%);
+      --surface: rgba(31, 16, 25, 0.84);
+      --surface-solid: #1f1019;
+      --surface-alt: #2b1623;
+      --primary: #fdf2f8;
+      --accent: #f472b6;
+      --accent-2: #ec4899;
+      --accent-grad: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+      --accent-soft: rgba(244, 114, 182, 0.16);
+      --text: #fce7f3;
+      --muted: #c099ae;
+      --border: rgba(244, 114, 182, 0.2);
+      --shadow-hover: 0 20px 44px -10px rgba(236, 72, 153, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.2px;
+    }
+
+    .brand-cube {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--accent-grad);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+      transform: perspective(220px) rotateY(-12deg) rotateX(8deg);
+      animation: floatCube 4s ease-in-out infinite;
+    }
+    @keyframes floatCube {
+      0%, 100% { transform: perspective(220px) rotateY(-12deg) rotateX(8deg) translateY(0); }
+      50% { transform: perspective(220px) rotateY(10deg) rotateX(-6deg) translateY(-2px); }
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+
+    .controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    .icon-btn {
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 11px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-3d); }
+    .icon-btn.admin-active { background: var(--accent-grad); color: #fff; border-color: transparent; }
+
+    .admin-bar {
+      background: var(--accent-grad);
+      color: #fff;
+      padding: 9px 24px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .admin-bar.show { display: flex; }
+    .admin-bar-actions { display: flex; gap: 8px; }
+    .admin-bar button {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .admin-bar button:hover { background: rgba(255, 255, 255, 0.3); }
+
+    .layout { display: flex; flex: 1; max-width: 1320px; width: 100%; margin: 0 auto; }
+
+    aside {
+      width: 270px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border-inline-end: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .nav-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 12px 12px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-row { display: flex; align-items: center; gap: 4px; }
+
+    .nav-btn {
+      flex: 1;
+      text-align: start;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid transparent;
+      padding: 10px 13px;
+      border-radius: 11px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover { background: var(--surface-alt); transform: translateX(-2px); }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--border); box-shadow: var(--shadow-sm); }
+    .nav-btn.ai-tab { background: var(--accent-soft); border: 1px dashed var(--accent); color: var(--accent); }
+    .nav-btn.ai-tab.active { background: var(--accent-grad); color: #fff; border-style: solid; }
+
+    .mobile-tabs {
+      display: none;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      overflow-x: auto;
+      white-space: nowrap;
+      gap: 6px;
+    }
+    .mobile-tabs .nav-btn { flex: none; display: inline-flex; padding: 7px 14px; border: 1px solid var(--border); background: var(--surface-solid); }
+    .mobile-tabs .nav-btn.active { background: var(--accent-grad); color: #fff; border-color: transparent; }
+
+    main { flex: 1; padding: 28px 26px 90px; max-width: 960px; width: 100%; margin: 0 auto; perspective: 1000px; }
+
+    .hero-banner {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-3d);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hero-banner:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .hero-title { font-size: 1.45rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .hero-sub { font-size: 0.88rem; color: var(--muted); }
+
+    .neural-orb { width: 58px; height: 58px; position: relative; flex-shrink: 0; perspective: 260px; }
+    .orb-core { position: absolute; inset: 14px; border-radius: 50%; background: var(--accent-grad); box-shadow: 0 0 22px var(--accent-soft); animation: pulseOrb 3.2s ease-in-out infinite; }
+    .orb-ring { position: absolute; inset: 4px; border-radius: 50%; border: 1.5px solid var(--accent); opacity: 0.55; transform-style: preserve-3d; animation: spinRing1 7s linear infinite; }
+    .orb-ring.r2 { inset: 0; border-color: var(--accent-2); opacity: 0.4; animation: spinRing2 10s linear infinite; }
+    @keyframes spinRing1 { 0% { transform: rotateX(65deg) rotateY(15deg) rotateZ(0deg); } 100% { transform: rotateX(65deg) rotateY(15deg) rotateZ(360deg); } }
+    @keyframes spinRing2 { 0% { transform: rotateX(25deg) rotateY(65deg) rotateZ(360deg); } 100% { transform: rotateX(25deg) rotateY(65deg) rotateZ(0deg); } }
+    @keyframes pulseOrb { 0%, 100% { transform: scale(0.94); opacity: 0.9; } 50% { transform: scale(1.07); opacity: 1; } }
+
+    .card { background: var(--surface-solid); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-3d); margin-bottom: 16px; }
+
+    .accordion-item { background: var(--surface-solid); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 14px; overflow: hidden; box-shadow: var(--shadow-sm); transition: all 0.25s ease; }
+    .accordion-item:hover { box-shadow: var(--shadow-3d); }
+    .accordion-item.dragover { border: 2px dashed var(--accent); background: var(--accent-soft); }
+    .accordion-header { width: 100%; background: transparent; color: var(--text); padding: 15px 18px; font-size: 0.96rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 10px; }
+    .acc-right { display: flex; align-items: center; gap: 10px; }
+    .accordion-header .arrow { transition: transform 0.25s ease; font-size: 0.78rem; color: var(--muted); }
+    .accordion-item.open .accordion-header .arrow { transform: rotate(180deg); }
+    .accordion-body { display: none; padding: 16px 18px 18px; border-top: 1px solid var(--border); }
+    .accordion-item.open .accordion-body { display: block; }
+
+    .resource-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 12px; }
+    .resource-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 13px 15px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+    .resource-card:hover { transform: perspective(600px) translateY(-4px) rotateX(2deg); border-color: var(--accent); box-shadow: var(--shadow-hover); background: var(--surface-solid); }
+    .resource-link { flex: 1; text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.9rem; background: none; border: none; text-align: start; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .item-actions { display: flex; gap: 4px; flex-shrink: 0; }
+    .empty-state { color: var(--muted); font-size: 0.88rem; text-align: center; padding: 18px; }
+
+    .mini-btn { padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface-solid); color: var(--text); cursor: pointer; }
+    .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .mini-btn.add { background: var(--accent-grad); color: #fff; border-color: transparent; }
+    .mini-btn.del { color: var(--danger); border-color: rgba(239, 68, 68, 0.28); }
+
+    .btn { padding: 10px 18px; border-radius: 11px; font-weight: 600; font-size: 0.9rem; cursor: pointer; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s ease; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--accent-grad); color: #fff; box-shadow: var(--shadow-sm); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    .field-label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--text); margin: 12px 0 6px; }
+    input[type="text"], input[type="password"], input[type="number"], textarea, select {
+      width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 11px;
+      background: var(--bg); color: var(--text); font-size: 0.9rem; margin-bottom: 8px; outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    textarea { min-height: 92px; resize: vertical; }
+
+    .drop-zone { border: 2px dashed var(--border); border-radius: 14px; padding: 24px 16px; text-align: center; background: var(--surface-alt); cursor: pointer; margin-bottom: 10px; transition: all 0.2s ease; }
+    .drop-zone:hover, .drop-zone.dragover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .status-box { padding: 13px 16px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; margin-top: 14px; display: none; }
+    .status-box.info { display: block; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .status-box.success { display: block; background: rgba(16, 185, 129, 0.1); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .status-box.error { display: block; background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); }
+
+    .quiz-progress { height: 7px; background: var(--surface-alt); border-radius: 99px; overflow: hidden; margin-bottom: 20px; }
+    .quiz-progress-bar { height: 100%; background: var(--accent-grad); width: 0%; transition: width 0.35s ease; }
+    .q-card { border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 14px; background: var(--surface-solid); box-shadow: var(--shadow-sm); }
+    .q-title { font-weight: 700; margin-bottom: 12px; direction: ltr; text-align: left; font-size: 0.98rem; line-height: 1.55; }
+    .q-opt { display: block; width: 100%; text-align: left; direction: ltr; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-bottom: 8px; cursor: pointer; font-size: 0.92rem; color: var(--text); transition: all 0.18s; }
+    .q-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); transform: translateX(3px); }
+    .q-opt.correct { background: rgba(16, 185, 129, 0.14); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .q-opt.wrong { background: rgba(239, 68, 68, 0.12); border-color: var(--danger); color: var(--danger); }
+    .q-exp { display: none; margin-top: 10px; padding: 11px 14px; background: var(--accent-soft); border-inline-start: 3px solid var(--accent); border-radius: 9px; font-size: 0.88rem; }
+    .score-banner { background: var(--accent-grad); color: #fff; text-align: center; padding: 24px; border-radius: 16px; margin-top: 18px; box-shadow: var(--shadow-hover); }
+
+    .mcq-item-box { border: 1px solid var(--border); background: var(--surface-alt); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+    .mcq-opt-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .mcq-opt-row input[type="text"] { margin-bottom: 0; }
+
+    .timer-display { font-size: 3.2rem; font-weight: 700; text-align: center; color: var(--accent); margin: 18px 0; direction: ltr; font-variant-numeric: tabular-nums; }
+    .list-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 15px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 11px; margin-top: 10px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(7, 11, 20, 0.65); backdrop-filter: blur(6px); display: none; place-items: center; z-index: 999; padding: 16px; }
+    .modal-backdrop.open { display: grid; }
+    .modal-box { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px; padding: 24px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-3d); }
+    .modal-box.wide { max-width: 680px; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid var(--border); padding: 12px; text-align: center; font-size: 0.9rem; }
+    th { background: var(--surface-alt); color: var(--primary); font-weight: 700; }
+
+    /* ==================== 3D PEEKING AI ROBOT (ROAST MODE) ==================== */
+    .neuro-bot-wrap {
+      position: fixed;
+      left: 0;
+      bottom: 24px;
+      z-index: 500;
+      display: flex;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+
+    .neuro-bot {
+      pointer-events: auto;
+      cursor: pointer;
+      width: 90px;
+      height: 98px;
+      transform: translateX(-34px) rotate(14deg);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.22));
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .neuro-bot:hover,
+    .neuro-bot.awake {
+      transform: translateX(-6px) rotate(6deg);
+    }
+
+    .bot-bubble {
+      pointer-events: auto;
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1.5px solid var(--accent);
+      box-shadow: var(--shadow-3d);
+      padding: 11px 15px;
+      border-radius: 16px;
+      border-bottom-left-radius: 4px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.5;
+      max-width: 270px;
+      white-space: normal;
+      margin-bottom: 58px;
+      margin-left: -6px;
+      opacity: 0;
+      transform: translateY(10px) scale(0.92);
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .neuro-bot-wrap:hover .bot-bubble,
+    .neuro-bot-wrap.show-bubble .bot-bubble {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .bot-eye-lid { transform-origin: center; animation: botBlink 4.2s infinite; }
+    .bot-antenna-glow { animation: antennaPulse 2s ease-in-out infinite; }
+    @keyframes botBlink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+    @keyframes antennaPulse { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; filter: drop-shadow(0 0 7px var(--accent)); } }
+
+    @media (max-width: 768px) {
+      aside { display: none; }
+      .mobile-tabs { display: flex; }
+      main { padding: 16px 12px 100px; }
+      .hero-banner { padding: 18px; }
+      .neural-orb { width: 44px; height: 44px; }
+      .neuro-bot { width: 72px; height: 78px; transform: translateX(-30px) rotate(14deg); }
+      .bot-bubble { max-width: 215px; font-size: 0.78rem; margin-bottom: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-cube">N</div>
+    <span>NeuroStudy</span>
+    <span class="brand-sub">AI Workspace</span>
+  </div>
+  <div class="controls">
+    <button class="icon-btn" id="paletteBtn" onclick="togglePalette()">🎀 Pink</button>
+    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+    <button class="icon-btn" id="langBtn" onclick="toggleLang()">EN</button>
+    <button class="icon-btn" id="adminBtn" onclick="handleAdminBtn()">🔐 Admin</button>
+  </div>
+</header>
+
+<div class="admin-bar" id="adminBar">
+  <span>⚙️ وضع الأدمن (EW) — عدّل مباشرة داخل التابات أو ولّد كويزات بالذكاء الاصطناعي</span>
+  <div class="admin-bar-actions">
+    <button onclick="exportDataForVercel()">📋 نسخ كود النشر لـ Vercel</button>
+    <button onclick="logoutAdmin()">تسجيل خروج</button>
+  </div>
+</div>
+
+<div class="mobile-tabs" id="mobileTabs"></div>
+
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main id="contentArea"></main>
+</div>
+
+<!-- 1. Admin Login Modal -->
+<div class="modal-backdrop" id="authModal">
+  <div class="modal-box">
+    <h3 style="margin-bottom:14px;">🔐 تسجيل دخول الأدمن</h3>
+    <input type="text" id="adminUser" placeholder="Username (EW)" autocomplete="off" />
+    <input type="password" id="adminPass" placeholder="Password" />
+    <div id="authError" style="color:var(--danger); font-size:0.85rem; margin-bottom:10px; display:none;">بيانات الدخول غير صحيحة</div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn btn-secondary" onclick="closeModal('authModal')">إلغاء</button>
+      <button class="btn btn-primary" onclick="loginAdmin()">دخول</button>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Add/Edit File Modal -->
+<div class="modal-backdrop" id="fileModal">
+  <div class="modal-box">
+    <h3 id="fileModalTitle" style="margin-bottom:14px;">إضافة ملف</h3>
+    <input type="text" id="fmTitleAr" placeholder="العنوان بالعربي (مثلاً: الجزء الأول من الملزمة)" />
+    <input type="text" id="fmTitleEn" placeholder="Title in English (Optional)" />
+    <div class="drop-zone" id="fmDropZone" onclick="document.getElementById('fmPicker').click()">
+      <div style="font-size:1.5rem;">📂</div>
+      <div id="fmDropLabel" style="font-size:0.88rem; font-weight:600;">اسحب ملف PDF هنا أو اضغط للاختيار</div>
+      <input type="file" id="fmPicker" accept=".pdf,.png,.jpg,.jpeg" style="display:none;" />
+    </div>
+    <input type="text" id="fmUrl" placeholder="الرابط أو المسار (مثل ./p1.pdf أو رابط Google Drive)" />
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn btn-secondary" onclick="closeModal('fileModal')">إلغاء</button>
+      <button class="btn btn-primary" onclick="saveFileModal()">💾 حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Add/Edit MCQ Quiz Modal -->
+<div class="modal-backdrop" id="quizModal">
+  <div class="modal-box wide">
+    <h3 id="quizModalTitle" style="margin-bottom:14px;">🎯 إنشاء / تعديل كويز (MCQ)</h3>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <input type="text" id="qmTitleAr" placeholder="اسم الكويز بالعربي" />
+      <input type="text" id="qmTitleEn" placeholder="Quiz Title in English" />
+    </div>
+    <input type="text" id="qmSub" placeholder="وصف مختصر للمواضيع (Optional)" />
+    <div style="display:flex; justify-content:space-between; align-items:center; margin:10px 0;">
+      <strong>الأسئلة (MCQ):</strong>
+      <button class="mini-btn add" onclick="addMcqQuestionRow()">+ إضافة سؤال</button>
+    </div>
+    <div id="mcqBuilderList"></div>
+    <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
+      <button class="btn btn-secondary" onclick="closeModal('quizModal')">إلغاء</button>
+      <button class="btn btn-primary" onclick="saveQuizModal()">💾 حفظ الكويز</button>
+    </div>
+  </div>
+</div>
+
+<!-- 4. Add Subject Modal -->
+<div class="modal-backdrop" id="subjModal">
+  <div class="modal-box">
+    <h3 style="margin-bottom:14px;">➕ إضافة مادة دراسية جديدة</h3>
+    <input type="text" id="smAr" placeholder="اسم المادة بالعربي" />
+    <input type="text" id="smEn" placeholder="Subject Name in English" />
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn btn-secondary" onclick="closeModal('subjModal')">إلغاء</button>
+      <button class="btn btn-primary" onclick="saveSubjectModal()">إضافة</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3D Peeking AI Robot -->
+<div class="neuro-bot-wrap" id="neuroBotWrap">
+  <div class="neuro-bot" id="neuroBot" onclick="triggerRoast()" title="اضغطني لقصفة جديدة 😂">
+    <svg viewBox="0 0 120 130" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="headShell" cx="35%" cy="25%" r="75%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="65%" stop-color="#e2e8f0"/>
+          <stop offset="100%" stop-color="#94a3b8"/>
+        </radialGradient>
+        <linearGradient id="visorGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0f172a"/>
+          <stop offset="100%" stop-color="#1e293b"/>
+        </linearGradient>
+        <linearGradient id="accentGlow" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#ec4899"/>
+        </linearGradient>
+      </defs>
+      <line x1="60" y1="22" x2="60" y2="36" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="60" cy="17" r="7" fill="url(#accentGlow)" class="bot-antenna-glow"/>
+      <rect x="14" y="54" width="10" height="24" rx="5" fill="#64748b"/>
+      <rect x="96" y="54" width="10" height="24" rx="5" fill="#64748b"/>
+      <rect x="20" y="34" width="80" height="68" rx="30" fill="url(#headShell)" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="30" y="48" width="60" height="36" rx="16" fill="url(#visorGrad)"/>
+      <path d="M38 53 C50 50, 68 50, 80 53" stroke="rgba(255,255,255,0.18)" stroke-width="2.5" stroke-linecap="round"/>
+      <g class="bot-eye-lid">
+        <circle id="eyeL" cx="48" cy="66" r="6.5" fill="#38bdf8"/>
+        <circle id="eyeR" cx="72" cy="66" r="6.5" fill="#38bdf8"/>
+        <circle id="pupilL" cx="49.5" cy="64.5" r="2.2" fill="#ffffff"/>
+        <circle id="pupilR" cx="73.5" cy="64.5" r="2.2" fill="#ffffff"/>
+      </g>
+      <rect x="12" y="92" width="22" height="14" rx="7" fill="url(#headShell)" stroke="#94a3b8" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="bot-bubble" id="botBubble" onclick="triggerRoast()">أهلاً بالبطل! 😂</div>
+</div>
+
+<script>
+  // ==================== DEFAULT DATA (SYNC POINT FOR VERCEL) ====================
+  const DEFAULT_DATA = {
+    subjects: [
+      { id: 'prog', ar: 'أساسيات البرمجة', en: 'Programming' },
+      { id: 'hr', ar: 'حقوق الإنسان', en: 'Human Rights' },
+      { id: 'ai', ar: 'أساسيات الذكاء الاصطناعي', en: 'Fundamentals of AI' },
+      { id: 'math', ar: 'الرياضيات', en: 'Mathematics' },
+      { id: 'draw', ar: 'الرسم الهندسي', en: 'Eng. Drawing' },
+      { id: 'circuits', ar: 'الدوائر الكهربائية', en: 'Electrical Circuits' },
+      { id: 'eng', ar: 'الإنكليزي', en: 'English' }
+    ],
+    schedule: [
+      { day: 'الأحد / Sun', lectures: '—' },
+      { day: 'الإثنين / Mon', lectures: '—' },
+      { day: 'الثلاثاء / Tue', lectures: '—' },
+      { day: 'الأربعاء / Wed', lectures: '—' },
+      { day: 'الخميس / Thu', lectures: '—' }
+    ],
+    resources: {
+      prog: {
+        pdfs: [
+          { id: 'p1', titleAr: 'الجزء الأول من الملزمة', titleEn: 'Part 1 Textbook', url: './p1.pdf' },
+          { id: 'p2', titleAr: 'الجزء الثاني من الملزمة', titleEn: 'Part 2 Textbook', url: './p2.pdf' },
+          { id: 'p3', titleAr: 'الجزء الثالث من الملزمة', titleEn: 'Part 3 Textbook', url: './p3.pdf' }
+        ],
+        summaries: [
+          { id: 's1', titleAr: 'ملخص الجزء الأول', titleEn: 'Part 1 Summary', url: './sum1.pdf' },
+          { id: 's2', titleAr: 'ملخص الجزء الثاني', titleEn: 'Part 2 Summary', url: './sum2.pdf' },
+          { id: 's3', titleAr: 'ملخص الجزء الثالث', titleEn: 'Part 3 Summary', url: './sum3.pdf' }
+        ],
+        mindmaps: [
+          { id: 'm1', titleAr: 'مخطط الجزء الأول', titleEn: 'Part 1 Mind Map', url: './map1.pdf' },
+          { id: 'm2', titleAr: 'مخطط الجزء الثاني', titleEn: 'Part 2 Mind Map', url: './map2.pdf' },
+          { id: 'm3', titleAr: 'مخطط الجزء الثالث', titleEn: 'Part 3 Mind Map', url: './map3.pdf' }
+        ],
+        quizzes: [
+          {
+            id: 'prog_q1',
+            titleAr: 'كويز الجزء الأول (P1)',
+            titleEn: 'Part 1 Quiz (P1)',
+            subtitle: 'Problem Solving, Algorithms, Pseudocode & Flowcharts',
+            questions: [
+              { q: "1. Which symbol in a Flowchart is used to represent a decision-making step?", options: ["Oval", "Rectangle", "Diamond", "Parallelogram"], answer: 2, exp: "شكل المعين (Diamond) يُستخدم لاتخاذ القرار أو الشرط." },
+              { q: "2. Which algorithm property ensures that it terminates after a limited number of steps?", options: ["Input", "Finiteness", "Definiteness", "Effectiveness"], answer: 1, exp: "المحدودية (Finiteness) تعني أن الخوارزمية تتوقف بعد عدد محدد من الخطوات." },
+              { q: "3. In a Flowchart, which shape is used for Input and Output operations?", options: ["Parallelogram", "Diamond", "Rectangle", "Circle"], answer: 0, exp: "متوازي الأضلاع (Parallelogram) يُستخدم للإدخال والإخراج." },
+              { q: "4. What is the correct order of the first two steps in Problem Solving?", options: ["Coding then Testing", "Define (Analyse) then Plan the Solution", "Document then Code", "Test then Analyse"], answer: 1, exp: "أول خطوة تحليل المشكلة ثم تخطيط الحل." },
+              { q: "5. What does the expression (135 div 60) evaluate to?", options: ["15", "2", "2.25", "75"], answer: 1, exp: "العملية div تعطي ناتج القسمة الصحيح فقط: 2." },
+              { q: "6. What does the expression (135 mod 60) evaluate to?", options: ["2", "60", "15", "1"], answer: 2, exp: "العملية mod تعطي باقي القسمة: 15." },
+              { q: "7. Which property states that every step in an algorithm must be clear and unambiguous?", options: ["Definiteness", "Output", "Finiteness", "Input"], answer: 0, exp: "الوضوح (Definiteness) يعني كل خطوة لها معنى واحد دقيق." },
+              { q: "8. Why do we use a 'temp' variable when swapping two variables a and b?", options: ["To speed up Python", "So the original value of a is not lost", "To convert a to integer", "Because END requires it"], answer: 1, exp: "لحفظ قيمة a المؤقتة حتى ما تضيع." },
+              { q: "9. Output of: sum=0; FOR i=1 TO 4: IF i MOD 2==0 THEN sum=sum+i; DISPLAY sum", options: ["2", "4", "6", "10"], answer: 2, exp: "الأعداد الزوجية 2 و 4، ومجموعها 6." },
+              { q: "10. In an IPO Table, which part holds calculations like 'area = 3.14 × r × r'?", options: ["Input", "Process", "Output", "Start"], answer: 1, exp: "العمليات الحسابية تكون في جزء المعالجة (Process)." }
+            ]
+          },
+          {
+            id: 'prog_q2',
+            titleAr: 'كويز الجزء الثاني (P2)',
+            titleEn: 'Part 2 Quiz (P2)',
+            subtitle: 'Python Basics, Interpreter, Errors, Variables & Operators',
+            questions: [
+              { q: "1. Who created the Python programming language?", options: ["Dennis Ritchie", "Guido van Rossum", "James Gosling", "Bjarne Stroustrup"], answer: 1, exp: "أنشأها Guido van Rossum سنة 1991." },
+              { q: "2. How does an Interpreter (like Python) translate source code?", options: ["Whole program at once", "One line at a time", "Only checks comments", "Converts to PDF"], answer: 1, exp: "المفسر يترجم وينفّذ سطر واحد بسطر." },
+              { q: "3. Which error happens when a program runs with no error message but gives the wrong answer?", options: ["Syntax error", "Runtime error", "Logic error", "Compiler error"], answer: 2, exp: "الخطأ المنطقي (Logic error)." },
+              { q: "4. Dividing by zero (10 / 0) while running causes which error?", options: ["Syntax error", "Runtime error", "Logic error", "Formatting error"], answer: 1, exp: "القسمة على صفر تسبب Runtime error." },
+              { q: "5. Which of the following is a VALID variable name in Python?", options: ["1mark", "my-name", "student_age", "while"], answer: 2, exp: "student_age هو الصحيح." },
+              { q: "6. What is the data type of \"10\" in Python?", options: ["int", "float", "str", "bool"], answer: 2, exp: "أي شيء بين علامتي تنصيص يعتبر str." },
+              { q: "7. What does (10 / 2) return in Python?", options: ["5", "5.0", "0", "2.0"], answer: 1, exp: "القسمة العادية (/) ترجع float دائماً." },
+              { q: "8. What is the result of (7 // 2) in Python?", options: ["3.5", "3", "1", "4"], answer: 1, exp: "القسمة الصحيحة (//) ترجع 3." },
+              { q: "9. What is the result of (357 % 10) in Python?", options: ["35", "7", "3", "35.7"], answer: 1, exp: "باقي القسمة على 10 يعطي الآحاد وهو 7." },
+              { q: "10. What is the result of (5 + 2.0) and its data type?", options: ["7 (int)", "7.0 (float)", "\"52.0\" (str)", "Error"], answer: 1, exp: "النتيجة تتحول تلقائياً إلى float وتصير 7.0." }
+            ]
+          }
+        ]
+      }
+    }
+  };
+
+  // ==================== 40 STUDENT ROASTS ====================
+  const BOT_ROASTS = [
+    "هلا بالي يفتح الملزمة حتى يرتاح ضميره ويرجع للانستا 😂",
+    "شوف، فتح الموقع مو يعني درست… يلا افتحلك PDF واحد عالأقل 👀",
+    "مسوي روحك دافور وفاتح التايمر، بس نعرفك بعد دقيقتين تروح تسوي جاي ☕",
+    "الملزمة تصيحلك من الكورس الأول: اقراني الله يرحم والديك 😭",
+    "عيني، الامتحان باجر مو الشهر الجاي، اصحى! ⏰",
+    "كل ما تدخل هنا، الـ Wi-Fi يتفاجأ إنك فعلاً ناوي تقرا 📶😂",
+    "خطة الدراسة مالتك: 5 دقايق قراية و 3 ساعات استراحة محارب 🛌",
+    "تگول راح أبدي الساعة 10، صارت 10:02… خلص نأجلها للـ 11! ⏳",
+    "الكويز ينتظرك، لا تخاف ما يعض… بس يفضح مستواك 😂🎯",
+    "كم مرة حملت الملزمة وما فتحتها غير يوم الامتحان الصبح؟ اعترف! 📄",
+    "دماغك هسه يكول: لحظة، شنو چنت أريد أسوي؟ 🧠💨",
+    "ملاحظة: التحديق بشاشة الموقع ما ينقل المعلومات بالبلوتوث 📡",
+    "القهوة اللي شربتها تكفي تشتغل بيها مولدة، بس بعدك نعسان ☕⚡",
+    "أقوى مهارة عندك: تحسب شكم صفحة باقية بدل ما تقراها 📊😂",
+    "إذا نجحت بهالسرعة، أينشتاين يعتزل الفيزياء 🤓",
+    "الملزمة 40 صفحة، وإنت صارلك ساعة تقرا العنوان والغلاف 📖",
+    "لا تباوعلي هيج، أني روبوت وما عندي امتحان، إنت اللي متورط 🤖🔥",
+    "نصيحة: سد التبويبات الـ 17 المفتوحة وركز هنا شوية 💻",
+    "تدرس بالليل وتنام بالنهار… خفاش بس بشهادة جامعية 🦇🎓",
+    "كل طالب يكول (المادة سهلة) قبل لا ينصدم بأول سؤال MCQ 💀",
+    "ترا الكود ما يشتغل بالدعاء وحده، لازم تقرا المحاضرة 😂👨‍💻",
+    "حاسبتك تحمى من كثر ما فاتح يوتيوب مو من كثر الدراسة 🔥",
+    "تخيل الدكتور يشوفك هسه… چان نطاك بونص على نيتك الصافية بس 😅",
+    "الجدول الأسبوعي فارغ مثل ذاكرتك أول ما تطلع من القاعة 📅😂",
+    "أسرع شي بالكون: سرعة إغلاقك للملزمة أول ما يجيك إشعار 📱💨",
+    "معدل تركيزك هسه يعادل تركيز سمكة ذهبية… بس نكدر نصلحه 🐠",
+    "يلا شد حيلك، النجاح أحلى من دور ثاني بنص تموز ☀️🔥",
+    "لا تخلي الـ Syntax Error يعلمك شلون تعيش حياتك 😂",
+    "إذا جبت درجة كاملة بالكويز، أوعدك أبطل أضحك عليك (يمكن) 🤫",
+    "مسوي جدول دراسة ملون بـ 5 ألوان، وبالأخير ما طبقت منه ولا سطر 🎨",
+    "أصعب سؤال بالامتحان: (اكتب اسمك الثلاثي)… لا تغلط بيه عالأقل ✍️",
+    "عادي عادي، كل العباقرة چانوا يأجلون الدراسة لآخر ليلة… بس همّه عباقرة 😉",
+    "جرب تحل كويز واحد بدون ما تباوع عالشرح أول، ورّيني شطارتك 🎯",
+    "بطارية موبايلك 100% بس بطارية حماسك للدراسة 3% 🪫",
+    "أكثر جملة چذبتها على نفسك: (بس أخلص هالفيديو وأبدي أقرا) 🎬😂",
+    "ترا الملخصات ما تنحفظ بالتخاطر، لازم تفتحها! 🔮",
+    "اللي يشوفك فاتح Dark Mode يكول هاكر، وإنت تدور ملخص حقوق إنسان 🕶️",
+    "قوم اشرب مي وارجع، لا يصير بيك جفاف من كثر التسويف 💧",
+    "أني هنا بس حتى أذكّرك إن وقت الامتحان يمشي أسرع منك 🏃‍♂️💨",
+    "بس جديات؟ فخور بيك لأنك فتحت الموقع وناوي تدرس… يلا يا بطل! 💪🚀"
+  ];
+
+  // ==================== STATE ====================
+  let appData = JSON.parse(localStorage.getItem('ns_app_data_v3')) || JSON.parse(JSON.stringify(DEFAULT_DATA));
+  let currentLang = localStorage.getItem('ns_lang') || 'ar';
+  let currentTheme = localStorage.getItem('ns_theme') || 'light';
+  let currentPalette = localStorage.getItem('ns_palette') || 'navy';
+  let activeTab = appData.subjects[0]?.id || 'prog';
+  let activeQuiz = null;
+  let isAdmin = sessionStorage.getItem('ns_admin') === '1';
+
+  let fileCtx = null;
+  let quizCtx = null;
+  let aiPdfFile = null;
+  let roastTimeout = null;
+
+  let activeTimerSubject = activeTab;
+  let timerInterval = null;
+  let elapsedSeconds = 0;
+  let isRunning = false;
+  let sessionNameDraft = '';
+
+  const tools = [
+    { id: 'timer', ar: '⏱️ مؤقت الدراسة', en: '⏱️ Study Timer' },
+    { id: 'notes', ar: '📝 الملاحظات', en: '📝 Notes' },
+    { id: 'schedule', ar: '📅 الجدول الأسبوعي', en: '📅 Schedule' }
+  ];
+
+  const L_DICT = {
+    ar: {
+      subjects: 'المواد الدراسية', tools: 'الأدوات الذكية', aiCreate: '✨ إنشاء كويز AI',
+      pdf: 'الملازم (PDF)', summary: 'الملخصات', mindmap: 'المخططات الذهنية', quiz: 'الكويزات التفاعلية (MCQ)',
+      empty: 'لا توجد ملفات مضافة في هذا القسم حالياً.',
+      heroSub: 'الملازم، الملخصات، المخططات الذهنية والكويزات التفاعلية في مكان واحد.',
+      timerHint: 'اكتب اسم الجلسة أو المحاضرة...', start: 'بدء', pause: 'إيقاف مؤقت',
+      saveSession: 'حفظ الجلسة', reset: 'تصفير', savedLogs: 'سجل جلسات الدراسة', noLogs: 'لا توجد جلسات محفوظة بعد.',
+      notePlaceholder: 'اكتب ملاحظاتك أو الأكواد هنا...', addNote: 'حفظ الملاحظة', savedNotes: 'ملاحظاتي المحفوظة', noNotes: 'لا توجد ملاحظات بعد.',
+      day: 'اليوم', lectures: 'المحاضرات', back: '⬅️ رجوع للمادة', retry: '🔄 إعادة الكويز'
+    },
+    en: {
+      subjects: 'Subjects', tools: 'Smart Tools', aiCreate: '✨ AI Quiz Studio',
+      pdf: 'Textbooks (PDF)', summary: 'Summaries', mindmap: 'Mind Maps', quiz: 'Interactive Quizzes (MCQ)',
+      empty: 'No files added to this section yet.',
+      heroSub: 'Textbooks, summaries, mind maps, and interactive quizzes in one workspace.',
+      timerHint: 'Enter session or lecture name...', start: 'Start', pause: 'Pause',
+      saveSession: 'Save Session', reset: 'Reset', savedLogs: 'Study Session Logs', noLogs: 'No saved sessions yet.',
+      notePlaceholder: 'Write your notes or code snippets here...', addNote: 'Save Note', savedNotes: 'My Saved Notes', noNotes: 'No notes saved yet.',
+      day: 'Day', lectures: 'Lectures', back: '⬅️ Back to Subject', retry: '🔄 Retry Quiz'
+    }
+  };
+
+  function saveData() { localStorage.setItem('ns_app_data_v3', JSON.stringify(appData)); }
+  function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  const orbHtml = `<div class="neural-orb"><div class="orb-ring"></div><div class="orb-ring r2"></div><div class="orb-core"></div></div>`;
+
+  // ==================== THEME, PALETTE & LANG ====================
+  function applyPalette() {
+    document.documentElement.setAttribute('data-palette', currentPalette);
+    document.getElementById('paletteBtn').textContent = currentPalette === 'navy' ? '🎀 Pink' : '💙 Navy';
+  }
+  function togglePalette() {
+    currentPalette = currentPalette === 'navy' ? 'pink' : 'navy';
+    localStorage.setItem('ns_palette', currentPalette);
+    applyPalette();
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    document.getElementById('themeBtn').textContent = currentTheme === 'light' ? '🌙' : '☀️';
+  }
+  function toggleTheme() { currentTheme = currentTheme === 'light' ? 'dark' : 'light'; localStorage.setItem('ns_theme', currentTheme); applyTheme(); }
+
+  function applyLang() {
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('langBtn').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+    renderNav(); renderContent();
+  }
+  function toggleLang() { currentLang = currentLang === 'ar' ? 'en' : 'ar'; localStorage.setItem('ns_lang', currentLang); applyLang(); }
+
+  // ==================== ADMIN AUTH ====================
+  function handleAdminBtn() {
+    if (isAdmin) { logoutAdmin(); return; }
+    document.getElementById('authError').style.display = 'none';
+    document.getElementById('adminUser').value = '';
+    document.getElementById('adminPass').value = '';
+    document.getElementById('authModal').classList.add('open');
+  }
+
+  function loginAdmin() {
+    if (document.getElementById('adminUser').value.trim() === 'EW' && document.getElementById('adminPass').value.trim() === '1234') {
+      isAdmin = true;
+      sessionStorage.setItem('ns_admin', '1');
+      closeModal('authModal');
+      updateAdminUI();
+      renderNav(); renderContent();
+    } else {
+      document.getElementById('authError').style.display = 'block';
+    }
+  }
+
+  function logoutAdmin() {
+    isAdmin = false;
+    sessionStorage.removeItem('ns_admin');
+    if (activeTab === 'ai_quiz') activeTab = appData.subjects[0]?.id || 'prog';
+    updateAdminUI();
+    renderNav(); renderContent();
+  }
+
+  function updateAdminUI() {
+    const btn = document.getElementById('adminBtn');
+    const bar = document.getElementById('adminBar');
+    btn.classList.toggle('admin-active', isAdmin);
+    btn.textContent = isAdmin ? '🔓 خروج أدمن' : '🔐 Admin';
+    bar.classList.toggle('show', isAdmin);
+  }
+
+  function exportDataForVercel() {
+    const code = 'const DEFAULT_DATA = ' + JSON.stringify(appData, null, 2) + ';';
+    navigator.clipboard.writeText(code).then(() => {
+      alert('✅ تم نسخ كود البيانات! الصقه مكان DEFAULT_DATA في ملف index.html وارفعه على GitHub/Vercel ليظهر لكل الطلاب.');
+    });
+  }
+
+  // ==================== NAV ====================
+  function renderNav() {
+    const L = L_DICT[currentLang];
+    const sidebar = document.getElementById('sidebar');
+    const mobile = document.getElementById('mobileTabs');
+
+    let sideHtml = `<div class="nav-label"><span>${L.subjects}</span>${isAdmin ? `<button class="mini-btn add" onclick="openSubjModal()">+ مادة</button>` : ''}</div>`;
+    let mobHtml = '';
+
+    if (isAdmin) {
+      const actAi = activeTab === 'ai_quiz' ? 'active' : '';
+      sideHtml = `<button class="nav-btn ai-tab ${actAi}" style="margin-bottom:8px;" onclick="selectTab('ai_quiz')">${L.aiCreate}</button>` + sideHtml;
+      mobHtml += `<button class="nav-btn ai-tab ${actAi}" onclick="selectTab('ai_quiz')">${L.aiCreate}</button>`;
+    }
+
+    appData.subjects.forEach(s => {
+      const act = activeTab === s.id ? 'active' : '';
+      sideHtml += `
+        <div class="nav-row">
+          <button class="nav-btn ${act}" onclick="selectTab('${s.id}')">${escapeHtml(s[currentLang])}</button>
+          ${isAdmin ? `<button class="mini-btn del" title="حذف المادة" onclick="deleteSubject('${s.id}')">✕</button>` : ''}
+        </div>`;
+      mobHtml += `<button class="nav-btn ${act}" onclick="selectTab('${s.id}')">${escapeHtml(s[currentLang])}</button>`;
+    });
+
+    sideHtml += `<div class="nav-label"><span>${L.tools}</span></div>`;
+    tools.forEach(t => {
+      const act = activeTab === t.id ? 'active' : '';
+      sideHtml += `<button class="nav-btn ${act}" onclick="selectTab('${t.id}')">${t[currentLang]}</button>`;
+      mobHtml += `<button class="nav-btn ${act}" onclick="selectTab('${t.id}')">${t[currentLang]}</button>`;
+    });
+
+    sidebar.innerHTML = sideHtml;
+    mobile.innerHTML = mobHtml;
+  }
+
+  function selectTab(id) { activeTab = id; activeQuiz = null; renderNav(); renderContent(); }
+
+  function openSubjModal() {
+    document.getElementById('smAr').value = '';
+    document.getElementById('smEn').value = '';
+    document.getElementById('subjModal').classList.add('open');
+  }
+
+  function saveSubjectModal() {
+    const ar = document.getElementById('smAr').value.trim();
+    const en = document.getElementById('smEn').value.trim() || ar;
+    if (!ar) return;
+    const id = 'subj_' + Date.now();
+    appData.subjects.push({ id, ar, en });
+    appData.resources[id] = { pdfs: [], summaries: [], mindmaps: [], quizzes: [] };
+    saveData(); closeModal('subjModal'); selectTab(id);
+  }
+
+  function deleteSubject(id) {
+    if (!confirm('حذف هذه المادة وكل ملفاتها؟')) return;
+    appData.subjects = appData.subjects.filter(s => s.id !== id);
+    delete appData.resources[id];
+    if (activeTab === id) activeTab = appData.subjects[0]?.id || 'timer';
+    saveData(); renderNav(); renderContent();
+  }
+
+  // ==================== CONTENT ====================
+  function renderContent() {
+    const area = document.getElementById('contentArea');
+    const L = L_DICT[currentLang];
+
+    if (activeQuiz) { renderQuizView(area, L); return; }
+    if (activeTab === 'ai_quiz' && isAdmin) { renderAiQuizTab(area); return; }
+
+    const subject = appData.subjects.find(s => s.id === activeTab);
+    if (subject) {
+      if (!appData.resources[subject.id]) appData.resources[subject.id] = { pdfs: [], summaries: [], mindmaps: [], quizzes: [] };
+      const data = appData.resources[subject.id];
+
+      const buildFileSection = (cat, title, icon, openByDefault) => {
+        const arr = data[cat] || [];
+        const itemsHtml = arr.length
+          ? `<div class="resource-grid">` + arr.map(item => `
+              <div class="resource-card">
+                <a class="resource-link" href="${escapeHtml(item.url)}" target="_blank">
+                  <span>${icon} ${escapeHtml(currentLang === 'ar' ? item.titleAr : (item.titleEn || item.titleAr))}</span>
+                  <span style="font-size:0.8rem; color:var(--muted);">↗</span>
+                </a>
+                ${isAdmin ? `
+                  <div class="item-actions">
+                    <button class="mini-btn" onclick="openFileModal('${subject.id}','${cat}','${item.id}')">✏️</button>
+                    <button class="mini-btn del" onclick="deleteFileItem('${subject.id}','${cat}','${item.id}')">🗑️</button>
+                  </div>` : ''}
+              </div>`).join('') + `</div>`
+          : `<div class="empty-state">${L.empty}${isAdmin ? ' (اسحب ملف PDF وأفلته هنا مباشرة)' : ''}</div>`;
+
+        return `
+          <div class="accordion-item ${openByDefault ? 'open' : ''}" data-drop-cat="${cat}">
+            <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+              <span>${icon} ${title}</span>
+              <div class="acc-right">
+                ${isAdmin ? `<button class="mini-btn add" onclick="event.stopPropagation(); openFileModal('${subject.id}','${cat}',null)">+ إضافة</button>` : ''}
+                <span class="arrow">▼</span>
+              </div>
+            </div>
+            <div class="accordion-body">${itemsHtml}</div>
+          </div>`;
+      };
+
+      const quizzes = data.quizzes || [];
+      const quizzesHtml = quizzes.length
+        ? `<div class="resource-grid">` + quizzes.map(q => `
+            <div class="resource-card">
+              <button class="resource-link" onclick="startQuiz('${subject.id}','${q.id}')">
+                <span>🎯 ${escapeHtml(currentLang === 'ar' ? q.titleAr : (q.titleEn || q.titleAr))}</span>
+                <span style="font-size:0.78rem; color:var(--accent); font-weight:700;">${q.questions.length} Q</span>
+              </button>
+              ${isAdmin ? `
+                <div class="item-actions">
+                  <button class="mini-btn" onclick="openQuizModal('${subject.id}','${q.id}')">✏️</button>
+                  <button class="mini-btn del" onclick="deleteQuizItem('${subject.id}','${q.id}')">🗑️</button>
+                </div>` : ''}
+            </div>`).join('') + `</div>`
+        : `<div class="empty-state">${L.empty}</div>`;
+
+      area.innerHTML = `
+        <div class="hero-banner">
+          <div>
+            <h1 class="hero-title">${escapeHtml(subject[currentLang])}</h1>
+            <p class="hero-sub">${L.heroSub}</p>
+          </div>
+          ${orbHtml}
+        </div>
+        ${buildFileSection('pdfs', L.pdf, '📄', true)}
+        ${buildFileSection('summaries', L.summary, '📝', false)}
+        ${buildFileSection('mindmaps', L.mindmap, '🗺️', false)}
+        <div class="accordion-item open">
+          <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+            <span>🎯 ${L.quiz}</span>
+            <div class="acc-right">
+              ${isAdmin ? `<button class="mini-btn add" onclick="event.stopPropagation(); openQuizModal('${subject.id}',null)">+ إضافة كويز يدوي</button>` : ''}
+              <span class="arrow">▼</span>
+            </div>
+          </div>
+          <div class="accordion-body">${quizzesHtml}</div>
+        </div>
+      `;
+
+      if (isAdmin) {
+        area.querySelectorAll('[data-drop-cat]').forEach(box => {
+          const cat = box.getAttribute('data-drop-cat');
+          box.addEventListener('dragover', e => { e.preventDefault(); box.classList.add('dragover'); });
+          box.addEventListener('dragleave', () => box.classList.remove('dragover'));
+          box.addEventListener('drop', e => {
+            e.preventDefault();
+            box.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (!file) return;
+            openFileModal(subject.id, cat, null, file);
+          });
+        });
+      }
+      return;
+    }
+
+    if (activeTab === 'timer') {
+      const logs = JSON.parse(localStorage.getItem('ns_timer_logs') || '[]');
+      const opts = appData.subjects.map(s => `<option value="${s.id}" ${s.id === activeTimerSubject ? 'selected' : ''}>${escapeHtml(s[currentLang])}</option>`).join('');
+      const logsHtml = logs.length
+        ? logs.map(l => `<div class="list-row"><div><strong>${escapeHtml(l.subject)}</strong> — ${escapeHtml(l.name)}<br/><small style="color:var(--muted)">⏱️ ${l.time} | ${l.date}</small></div><button class="mini-btn del" onclick="deleteLog(${l.id})">🗑️</button></div>`).join('')
+        : `<div class="empty-state">${L.noLogs}</div>`;
+
+      area.innerHTML = `
+        <div class="hero-banner"><div><h1 class="hero-title">${tools[0][currentLang]}</h1><p class="hero-sub">تتبّع ساعات دراستك لكل مادة بدقة.</p></div>${orbHtml}</div>
+        <div class="card">
+          <select onchange="activeTimerSubject=this.value">${opts}</select>
+          <input type="text" id="sessionName" value="${escapeHtml(sessionNameDraft)}" oninput="sessionNameDraft=this.value" placeholder="${L.timerHint}" />
+          <div class="timer-display" id="timerDisplay">${formatTime(elapsedSeconds)}</div>
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="startPauseBtn" onclick="startPauseTimer()">${isRunning ? L.pause : L.start}</button>
+            <button class="btn btn-secondary" onclick="saveTimerSession()">💾 ${L.saveSession}</button>
+            <button class="btn btn-secondary" onclick="resetTimer()">🔄 ${L.reset}</button>
+          </div>
+        </div>
+        <div class="card"><h3 style="margin-bottom:10px;">📊 ${L.savedLogs}</h3>${logsHtml}</div>`;
+      return;
+    }
+
+    if (activeTab === 'notes') {
+      const notes = JSON.parse(localStorage.getItem('ns_notes') || '[]');
+      const notesHtml = notes.length
+        ? notes.map(n => `<div class="list-row"><div style="white-space:pre-wrap; word-break:break-word;">${escapeHtml(n.text)}<br/><small style="color:var(--muted)">${n.date}</small></div><button class="mini-btn del" onclick="deleteNote(${n.id})">🗑️</button></div>`).join('')
+        : `<div class="empty-state">${L.noNotes}</div>`;
+
+      area.innerHTML = `
+        <div class="hero-banner"><div><h1 class="hero-title">${tools[1][currentLang]}</h1><p class="hero-sub">احفظ ملاحظاتك والأكواد البرمجية بأمان.</p></div>${orbHtml}</div>
+        <div class="card">
+          <textarea id="noteInput" placeholder="${L.notePlaceholder}"></textarea>
+          <button class="btn btn-primary" onclick="addNote()">💾 ${L.addNote}</button>
+        </div>
+        <div class="card"><h3 style="margin-bottom:10px;">📌 ${L.savedNotes}</h3>${notesHtml}</div>`;
+      return;
+    }
+
+    if (activeTab === 'schedule') {
+      const rows = appData.schedule.map((r, idx) => `
+        <tr>
+          <td><strong>${escapeHtml(r.day)}</strong></td>
+          <td>${isAdmin
+            ? `<input type="text" style="margin:0;" value="${escapeHtml(r.lectures)}" onchange="updateSchedule(${idx}, this.value)" />`
+            : escapeHtml(r.lectures)}</td>
+        </tr>`).join('');
+
+      area.innerHTML = `
+        <div class="hero-banner"><div><h1 class="hero-title">${tools[2][currentLang]}</h1><p class="hero-sub">الجدول الأسبوعي للمحاضرات الدراسية.</p></div>${orbHtml}</div>
+        <div class="card"><table><thead><tr><th>${L.day}</th><th>${L.lectures}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+  }
+
+  // ==================== AI QUIZ STUDIO ====================
+  function renderAiQuizTab(area) {
+    const savedKey = localStorage.getItem('ns_gemini_key') || '';
+    const savedModel = localStorage.getItem('ns_gemini_model') || 'gemini-3.5-flash-lite';
+    const subjOpts = appData.subjects.map(s => `<option value="${s.id}">${escapeHtml(s.ar)} (${escapeHtml(s.en)})</option>`).join('');
+
+    area.innerHTML = `
+      <div class="hero-banner">
+        <div>
+          <h1 class="hero-title">✨ إنشاء كويز بالذكاء الاصطناعي</h1>
+          <p class="hero-sub">ارفع أي ملزمة PDF وسيقوم Gemini بتوليد أسئلة MCQ مع الشرح وحفظها تلقائياً داخل المادة.</p>
+        </div>
+        ${orbHtml}
+      </div>
+
+      <div class="card">
+        <label class="field-label">1. اختر المادة الدراسية:</label>
+        <select id="aiSubj">${subjOpts}</select>
+
+        <label class="field-label">2. Gemini API Token:</label>
+        <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
+          <input type="password" id="aiApiKey" style="margin-bottom:0;" value="${escapeHtml(savedKey)}" placeholder="AIzaSy..." onchange="localStorage.setItem('ns_gemini_key', this.value.trim())" />
+          <button class="btn btn-secondary" style="white-space:nowrap;" onclick="fetchAvailableModels()">🔄 جلب الموديلات</button>
+        </div>
+
+        <label class="field-label">3. الموديل المستخدم:</label>
+        <select id="aiModel" onchange="localStorage.setItem('ns_gemini_model', this.value)">
+          <option value="gemini-3.5-flash-lite" ${savedModel === 'gemini-3.5-flash-lite' ? 'selected' : ''}>gemini-3.5-flash-lite (الأحدث والمجاني)</option>
+          <option value="gemini-3.1-pro" ${savedModel === 'gemini-3.1-pro' ? 'selected' : ''}>gemini-3.1-pro (يتطلب تفعيل رصيد Pro)</option>
+          ${savedModel !== 'gemini-3.5-flash-lite' && savedModel !== 'gemini-3.1-pro' ? `<option value="${escapeHtml(savedModel)}" selected>${escapeHtml(savedModel)}</option>` : ''}
+        </select>
+
+        <label class="field-label">4. رفع ملف الملزمة (PDF):</label>
+        <div class="drop-zone" id="aiDropZone" onclick="document.getElementById('aiPdfInput').click()">
+          <div style="font-size:1.8rem; margin-bottom:6px;">📄</div>
+          <div id="aiDropLabel" style="font-weight:700;">${aiPdfFile ? '✅ تم اختيار: ' + escapeHtml(aiPdfFile.name) : 'اسحب وأفلت ملف PDF هنا أو اضغط للاختيار'}</div>
+          <small style="color:var(--muted);">يدعم ملفات PDF (يفضل أقل من 15MB)</small>
+          <input type="file" id="aiPdfInput" accept="application/pdf,.pdf" style="display:none;" />
+        </div>
+
+        <label class="field-label">5. ملاحظات لجمناي (NOTE) — اختياري:</label>
+        <textarea id="aiNote" placeholder="مثلاً: ركز على القوانين، الأسئلة بالإنكليزي والشرح بالعربي، مستوى جامعي..."></textarea>
+
+        <label class="field-label">6. عدد أسئلة الـ MCQ المطلوبة:</label>
+        <input type="number" id="aiCount" value="10" min="1" max="50" />
+
+        <button class="btn btn-primary" id="aiGenBtn" style="width:100%; margin-top:10px; padding:13px;" onclick="generateQuizWithGemini()">
+          🚀 إنشاء وحفظ الكويز في المادة
+        </button>
+
+        <div id="aiStatus" class="status-box"></div>
+      </div>
+    `;
+
+    const dz = document.getElementById('aiDropZone');
+    const inp = document.getElementById('aiPdfInput');
+    const setPdf = (file) => {
+      if (!file) return;
+      aiPdfFile = file;
+      document.getElementById('aiDropLabel').textContent = '✅ تم اختيار: ' + file.name;
+    };
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('dragover'); setPdf(e.dataTransfer.files[0]); });
+    inp.addEventListener('change', e => setPdf(e.target.files[0]));
+  }
+
+  async function fetchAvailableModels() {
+    const apiKey = document.getElementById('aiApiKey').value.trim();
+    const statusBox = document.getElementById('aiStatus');
+    const select = document.getElementById('aiModel');
+
+    if (!apiKey) { alert('أدخل الـ API Token أولاً.'); return; }
+    localStorage.setItem('ns_gemini_key', apiKey);
+
+    statusBox.className = 'status-box info';
+    statusBox.textContent = '⏳ جاري فحص الموديلات المتاحة على توكنك...';
+
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || 'فشل الاتصال');
+
+      const valid = (data.models || [])
+        .filter(m => (m.supportedGenerationMethods || []).includes('generateContent') && m.name.includes('gemini'))
+        .map(m => ({ id: m.name.replace('models/', ''), display: m.displayName || m.name.replace('models/', '') }));
+
+      valid.sort((a, b) => {
+        const score = (id) => (id.includes('3.5-flash-lite') ? 300 : 0) + (id.includes('flash') ? 100 : 0);
+        return score(b.id) - score(a.id) || b.id.localeCompare(a.id);
+      });
+
+      if (!valid.length) throw new Error('لم يتم العثور على موديلات متاحة.');
+
+      select.innerHTML = valid.map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.display)} (${escapeHtml(m.id)})</option>`).join('');
+      select.value = valid[0].id;
+      localStorage.setItem('ns_gemini_model', valid[0].id);
+
+      statusBox.className = 'status-box success';
+      statusBox.textContent = `✅ تم جلب ${valid.length} موديل — وتم اختيار: ${valid[0].id}`;
+    } catch (err) {
+      statusBox.className = 'status-box error';
+      statusBox.textContent = '❌ خطأ في جلب الموديلات: ' + err.message;
+    }
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function generateQuizWithGemini() {
+    const subjId = document.getElementById('aiSubj').value;
+    const apiKey = document.getElementById('aiApiKey').value.trim();
+    const modelId = document.getElementById('aiModel').value.trim() || 'gemini-3.5-flash-lite';
+    const note = document.getElementById('aiNote').value.trim();
+    const count = parseInt(document.getElementById('aiCount').value, 10) || 10;
+    const statusBox = document.getElementById('aiStatus');
+    const btn = document.getElementById('aiGenBtn');
+
+    if (!apiKey) { alert('يرجى إدخال Gemini API Token.'); return; }
+    if (!aiPdfFile) { alert('يرجى رفع ملف PDF أولاً.'); return; }
+
+    localStorage.setItem('ns_gemini_key', apiKey);
+    localStorage.setItem('ns_gemini_model', modelId);
+    btn.disabled = true;
+    statusBox.className = 'status-box info';
+    statusBox.textContent = `⏳ جاري تحليل الملزمة وتوليد ${count} سؤال MCQ عبر (${modelId})...`;
+
+    try {
+      const base64Pdf = await fileToBase64(aiPdfFile);
+
+      const prompt = `You are a university professor creating an exam from the attached PDF.
+Generate exactly ${count} multiple-choice questions (MCQ) based strictly on the PDF content.
+${note ? `Additional user instructions (NOTE): ${note}` : ''}
+Return ONLY a valid JSON object with this exact schema:
+{
+  "subtitle": "short topic summary",
+  "questions": [
+    {
+      "q": "1. Question text here?",
+      "options": ["Option A", "Option B", "Option C", "Option D"],
+      "answer": 0,
+      "exp": "Brief clear explanation in Arabic"
+    }
+  ]
+}
+Where "answer" is the 0-based index (0, 1, 2, or 3) of the correct option.`;
+
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { inline_data: { mime_type: 'application/pdf', data: base64Pdf } },
+              { text: prompt }
+            ]
+          }],
+          generationConfig: { responseMimeType: 'application/json' }
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || 'API Error');
+
+      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) throw new Error('لم يرجع جمناي أي محتوى.');
+
+      const parsed = JSON.parse(rawText);
+      if (!Array.isArray(parsed.questions) || !parsed.questions.length) {
+        throw new Error('صيغة الأسئلة غير صحيحة.');
+      }
+
+      if (!appData.resources[subjId]) appData.resources[subjId] = { pdfs: [], summaries: [], mindmaps: [], quizzes: [] };
+      const cleanName = aiPdfFile.name.replace(/\.pdf$/i, '');
+      const newQuizId = 'ai_quiz_' + Date.now();
+
+      appData.resources[subjId].quizzes.push({
+        id: newQuizId,
+        titleAr: 'كويز ' + cleanName,
+        titleEn: 'Quiz: ' + cleanName,
+        subtitle: parsed.subtitle || cleanName,
+        questions: parsed.questions
+      });
+
+      saveData();
+      const subjObj = appData.subjects.find(s => s.id === subjId);
+
+      statusBox.className = 'status-box success';
+      statusBox.innerHTML = `
+        ✅ تم إنشاء وحفظ <strong>${parsed.questions.length}</strong> سؤال داخل مادة <strong>${escapeHtml(subjObj?.ar || subjId)}</strong>!
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="selectTab('${subjId}')">📂 الذهاب للمادة وتعديل الكويز</button>
+          <button class="btn btn-secondary" onclick="startQuiz('${subjId}','${newQuizId}')">🎯 تجربة الكويز الآن</button>
+        </div>
+      `;
+    } catch (err) {
+      statusBox.className = 'status-box error';
+      statusBox.textContent = '❌ حدث خطأ: ' + err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function updateSchedule(idx, val) { appData.schedule[idx].lectures = val; saveData(); }
+
+  // ==================== INLINE FILE MODAL ====================
+  function openFileModal(subjId, cat, itemId, droppedFile) {
+    fileCtx = { subjId, cat, itemId };
+    const existing = itemId ? (appData.resources[subjId][cat] || []).find(i => i.id === itemId) : null;
+    document.getElementById('fileModalTitle').textContent = existing ? '✏️ تعديل ملف' : '➕ إضافة ملف جديد';
+    document.getElementById('fmTitleAr').value = existing ? existing.titleAr : (droppedFile ? droppedFile.name.replace(/\.[^/.]+$/, '') : '');
+    document.getElementById('fmTitleEn').value = existing ? (existing.titleEn || '') : '';
+    document.getElementById('fmUrl').value = existing ? existing.url : (droppedFile ? './' + droppedFile.name : '');
+    document.getElementById('fmDropLabel').textContent = droppedFile ? '✅ تم اختيار: ' + droppedFile.name : 'اسحب ملف PDF هنا أو اضغط للاختيار';
+    document.getElementById('fileModal').classList.add('open');
+  }
+
+  function saveFileModal() {
+    const titleAr = document.getElementById('fmTitleAr').value.trim();
+    const titleEn = document.getElementById('fmTitleEn').value.trim() || titleAr;
+    const url = document.getElementById('fmUrl').value.trim();
+    if (!titleAr || !url) { alert('يرجى إدخال العنوان والرابط/الملف.'); return; }
+
+    const arr = appData.resources[fileCtx.subjId][fileCtx.cat];
+    if (fileCtx.itemId) {
+      const item = arr.find(i => i.id === fileCtx.itemId);
+      if (item) { item.titleAr = titleAr; item.titleEn = titleEn; item.url = url; }
+    } else {
+      arr.push({ id: 'res_' + Date.now(), titleAr, titleEn, url });
+    }
+    saveData(); closeModal('fileModal'); renderContent();
+  }
+
+  function deleteFileItem(subjId, cat, itemId) {
+    if (!confirm('حذف هذا الملف؟')) return;
+    appData.resources[subjId][cat] = appData.resources[subjId][cat].filter(i => i.id !== itemId);
+    saveData(); renderContent();
+  }
+
+  (() => {
+    const dz = document.getElementById('fmDropZone');
+    const fp = document.getElementById('fmPicker');
+    const applyF = (file) => {
+      if (!file) return;
+      document.getElementById('fmUrl').value = './' + file.name;
+      if (!document.getElementById('fmTitleAr').value) document.getElementById('fmTitleAr').value = file.name.replace(/\.[^/.]+$/, '');
+      document.getElementById('fmDropLabel').textContent = '✅ تم اختيار: ' + file.name;
+    };
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('dragover'); applyF(e.dataTransfer.files[0]); });
+    fp.addEventListener('change', e => applyF(e.target.files[0]));
+  })();
+
+  // ==================== INLINE MCQ QUIZ BUILDER ====================
+  function openQuizModal(subjId, quizId) {
+    quizCtx = { subjId, quizId };
+    const existing = quizId ? (appData.resources[subjId].quizzes || []).find(q => q.id === quizId) : null;
+    document.getElementById('quizModalTitle').textContent = existing ? '✏️ تعديل كويز (MCQ)' : '🎯 إنشاء كويز جديد (MCQ)';
+    document.getElementById('qmTitleAr').value = existing ? existing.titleAr : '';
+    document.getElementById('qmTitleEn').value = existing ? (existing.titleEn || '') : '';
+    document.getElementById('qmSub').value = existing ? (existing.subtitle || '') : '';
+
+    const list = document.getElementById('mcqBuilderList');
+    list.innerHTML = '';
+    if (existing && existing.questions.length) {
+      existing.questions.forEach(q => addMcqQuestionRow(q));
+    } else {
+      addMcqQuestionRow();
+    }
+    document.getElementById('quizModal').classList.add('open');
+  }
+
+  function addMcqQuestionRow(data) {
+    const list = document.getElementById('mcqBuilderList');
+    const uid = 'mcq_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+    const box = document.createElement('div');
+    box.className = 'mcq-item-box';
+    const opts = data?.options || ['', '', '', ''];
+    const ans = data?.answer ?? 0;
+
+    box.innerHTML = `
+      <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+        <strong style="font-size:0.85rem;">سؤال MCQ</strong>
+        <button class="mini-btn del" onclick="this.closest('.mcq-item-box').remove()">حذف السؤال</button>
+      </div>
+      <input type="text" class="mcq-q" placeholder="نص السؤال (Question)..." value="${escapeHtml(data?.q || '')}" />
+      ${[0,1,2,3].map(i => `
+        <div class="mcq-opt-row">
+          <input type="radio" name="${uid}" value="${i}" ${ans === i ? 'checked' : ''} title="الإجابة الصحيحة" />
+          <input type="text" class="mcq-opt" placeholder="الاختيار ${i+1}" value="${escapeHtml(opts[i] || '')}" />
+        </div>`).join('')}
+      <input type="text" class="mcq-exp" placeholder="💡 الشرح بعد الإجابة (Optional)..." value="${escapeHtml(data?.exp || '')}" style="margin-top:6px; margin-bottom:0;" />
+    `;
+    list.appendChild(box);
+  }
+
+  function saveQuizModal() {
+    const titleAr = document.getElementById('qmTitleAr').value.trim();
+    const titleEn = document.getElementById('qmTitleEn').value.trim() || titleAr;
+    const subtitle = document.getElementById('qmSub').value.trim();
+    if (!titleAr) { alert('يرجى إدخال اسم الكويز.'); return; }
+
+    const questions = [];
+    document.querySelectorAll('#mcqBuilderList .mcq-item-box').forEach(box => {
+      const q = box.querySelector('.mcq-q').value.trim();
+      const options = Array.from(box.querySelectorAll('.mcq-opt')).map(i => i.value.trim());
+      const checked = box.querySelector('input[type="radio"]:checked');
+      const answer = checked ? Number(checked.value) : 0;
+      const exp = box.querySelector('.mcq-exp').value.trim();
+      if (q && options.some(o => o)) questions.push({ q, options, answer, exp });
+    });
+
+    if (!questions.length) { alert('أضف سؤال واحد على الأقل.'); return; }
+
+    const arr = appData.resources[quizCtx.subjId].quizzes;
+    if (quizCtx.quizId) {
+      const qObj = arr.find(q => q.id === quizCtx.quizId);
+      if (qObj) { qObj.titleAr = titleAr; qObj.titleEn = titleEn; qObj.subtitle = subtitle; qObj.questions = questions; }
+    } else {
+      arr.push({ id: 'quiz_' + Date.now(), titleAr, titleEn, subtitle, questions });
+    }
+    saveData(); closeModal('quizModal'); renderContent();
+  }
+
+  function deleteQuizItem(subjId, quizId) {
+    if (!confirm('حذف هذا الكويز؟')) return;
+    appData.resources[subjId].quizzes = appData.resources[subjId].quizzes.filter(q => q.id !== quizId);
+    saveData(); renderContent();
+  }
+
+  // ==================== QUIZ PLAYER ====================
+  function startQuiz(subjectId, quizId) {
+    const qObj = (appData.resources[subjectId]?.quizzes || []).find(q => q.id === quizId);
+    if (!qObj) return;
+    activeQuiz = { subjectId, quizObj: qObj, score: 0, answered: 0 };
+    renderContent();
+  }
+
+  function renderQuizView(area, L) {
+    const { quizObj } = activeQuiz;
+    const title = currentLang === 'ar' ? quizObj.titleAr : (quizObj.titleEn || quizObj.titleAr);
+    area.innerHTML = `
+      <div class="hero-banner">
+        <div>
+          <h1 class="hero-title">🎯 ${escapeHtml(title)}</h1>
+          <p class="hero-sub">${escapeHtml(quizObj.subtitle || '')}</p>
+        </div>
+        <button class="btn btn-secondary" onclick="activeQuiz=null; renderContent();">${L.back}</button>
+      </div>
+      <div class="quiz-progress"><div class="quiz-progress-bar" id="qProgBar"></div></div>
+      <div id="quizContainer"></div>
+      <div id="quizScoreBox" class="score-banner" style="display:none;"></div>
+    `;
+
+    const container = document.getElementById('quizContainer');
+    quizObj.questions.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const qTitle = document.createElement('div');
+      qTitle.className = 'q-title';
+      qTitle.textContent = item.q;
+      card.appendChild(qTitle);
+
+      const expDiv = document.createElement('div');
+      expDiv.className = 'q-exp';
+      expDiv.textContent = item.exp ? ('💡 ' + item.exp) : '';
+
+      const btns = [];
+      item.options.forEach((opt, i) => {
+        if (!opt) return;
+        const btn = document.createElement('button');
+        btn.className = 'q-opt';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          btns.forEach(b => b.disabled = true);
+          if (i === item.answer) { btn.classList.add('correct'); activeQuiz.score++; }
+          else { btn.classList.add('wrong'); if (btns[item.answer]) btns[item.answer].classList.add('correct'); }
+          if (item.exp) expDiv.style.display = 'block';
+          activeQuiz.answered++;
+          document.getElementById('qProgBar').style.width = Math.round((activeQuiz.answered / quizObj.questions.length) * 100) + '%';
+          if (activeQuiz.answered === quizObj.questions.length) {
+            const pct = Math.round((activeQuiz.score / quizObj.questions.length) * 100);
+            const box = document.getElementById('quizScoreBox');
+            box.innerHTML = `<div style="font-size:1.35rem; font-weight:700; margin-bottom:12px;">🎉 النتيجة: ${activeQuiz.score} / ${quizObj.questions.length} (${pct}%)</div><button class="btn btn-secondary" onclick="startQuiz('${activeQuiz.subjectId}','${quizObj.id}')">${L.retry}</button>`;
+            box.style.display = 'block';
+          }
+        };
+        btns.push(btn);
+        card.appendChild(btn);
+      });
+      card.appendChild(expDiv);
+      container.appendChild(card);
+    });
+  }
+
+  // ==================== TIMER & NOTES ====================
+  function formatTime(sec) {
+    return [Math.floor(sec/3600), Math.floor((sec%3600)/60), sec%60].map(v => String(v).padStart(2,'0')).join(':');
+  }
+  function startPauseTimer() {
+    if (isRunning) { clearInterval(timerInterval); isRunning = false; }
+    else {
+      isRunning = true;
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        const d = document.getElementById('timerDisplay');
+        if (d) d.textContent = formatTime(elapsedSeconds);
+      }, 1000);
+    }
+    const b = document.getElementById('startPauseBtn');
+    if (b) b.textContent = isRunning ? L_DICT[currentLang].pause : L_DICT[currentLang].start;
+  }
+  function resetTimer() { clearInterval(timerInterval); isRunning = false; elapsedSeconds = 0; renderContent(); }
+  function saveTimerSession() {
+    if (elapsedSeconds === 0) return;
+    const logs = JSON.parse(localStorage.getItem('ns_timer_logs') || '[]');
+    const s = appData.subjects.find(x => x.id === activeTimerSubject);
+    logs.unshift({ id: Date.now(), subject: s ? s[currentLang] : activeTimerSubject, name: sessionNameDraft.trim() || 'Study Session', time: formatTime(elapsedSeconds), date: new Date().toLocaleDateString() });
+    localStorage.setItem('ns_timer_logs', JSON.stringify(logs));
+    sessionNameDraft = ''; resetTimer();
+  }
+  function deleteLog(id) {
+    localStorage.setItem('ns_timer_logs', JSON.stringify(JSON.parse(localStorage.getItem('ns_timer_logs') || '[]').filter(l => l.id !== id)));
+    renderContent();
+  }
+  function addNote() {
+    const inp = document.getElementById('noteInput');
+    if (!inp.value.trim()) return;
+    const notes = JSON.parse(localStorage.getItem('ns_notes') || '[]');
+    notes.unshift({ id: Date.now(), text: inp.value.trim(), date: new Date().toLocaleString() });
+    localStorage.setItem('ns_notes', JSON.stringify(notes));
+    inp.value = ''; renderContent();
+  }
+  function deleteNote(id) {
+    localStorage.setItem('ns_notes', JSON.stringify(JSON.parse(localStorage.getItem('ns_notes') || '[]').filter(n => n.id !== id)));
+    renderContent();
+  }
+
+  // ==================== PEEKING 3D ROBOT (AUTO-ROAST) ====================
+  document.addEventListener('mousemove', (e) => {
+    const bot = document.getElementById('neuroBot');
+    if (!bot) return;
+    const rect = bot.getBoundingClientRect();
+    const dx = Math.max(-4, Math.min(4, (e.clientX - (rect.left + rect.width / 2)) / 80));
+    const dy = Math.max(-3, Math.min(3, (e.clientY - (rect.top + rect.height / 2)) / 80));
+
+    const eyeL = document.getElementById('eyeL');
+    const eyeR = document.getElementById('eyeR');
+    const pL = document.getElementById('pupilL');
+    const pR = document.getElementById('pupilR');
+    if (eyeL && eyeR) {
+      eyeL.setAttribute('cx', 48 + dx); eyeL.setAttribute('cy', 66 + dy);
+      eyeR.setAttribute('cx', 72 + dx); eyeR.setAttribute('cy', 66 + dy);
+      pL.setAttribute('cx', 49.5 + dx); pL.setAttribute('cy', 64.5 + dy);
+      pR.setAttribute('cx', 73.5 + dx); pR.setAttribute('cy', 64.5 + dy);
+    }
+  });
+
+  function triggerRoast() {
+    const wrap = document.getElementById('neuroBotWrap');
+    const bot = document.getElementById('neuroBot');
+    const bubble = document.getElementById('botBubble');
+    const roast = BOT_ROASTS[Math.floor(Math.random() * BOT_ROASTS.length)];
+
+    bubble.textContent = roast;
+    wrap.classList.add('show-bubble');
+    bot.classList.add('awake');
+
+    if (roastTimeout) clearTimeout(roastTimeout);
+    roastTimeout = setTimeout(() => {
+      wrap.classList.remove('show-bubble');
+      bot.classList.remove('awake');
+    }, 5500);
+  }
+
+  // ==================== INIT ====================
+  applyPalette();
+  applyTheme();
+  updateAdminUI();
+  applyLang();
+
+  // Auto-roast every time a student enters the site
+  setTimeout(triggerRoast, 1100);
+</script>
+</body>
+</html>
